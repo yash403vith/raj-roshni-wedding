@@ -410,7 +410,7 @@
     document.body.appendChild(p);
     setTimeout(function(){ p.remove(); }, dur*1000);
   }
-  petalTimer = setInterval(spawnPetal, 900);
+  petalTimer = setInterval(spawnPetal, 400);
   document.getElementById('btnPetals').addEventListener('click', function(){
     petalsOn = !petalsOn;
     if(!petalsOn){
