@@ -71,12 +71,12 @@
   .ring-bg{ fill:none; stroke:var(--hair); stroke-width:2.5; }
   .ring-fg{ fill:none; stroke:var(--gold); stroke-width:2.5; stroke-linecap:round;
     stroke-dasharray:420; stroke-dashoffset:420; animation:ringfill 2.6s ease forwards; }
-  @keyframes ringfill{ to{ stroke-dashoffset:40; } }
+  @keyframes ringfill{ to{ stroke-dashoffset:0; } }
   #loader .label{ margin-top:26px; font-size:21px; letter-spacing:.04em; color:var(--ink-soft); opacity:0;
-    animation:fadein .8s ease 2.4s forwards; }
+    animation:fadein .8s ease 1.2s forwards; }
   #loader .label b{ color:var(--ink); font-weight:600; }
   #loader .tap{ margin-top:10px; font-size:14px; color:var(--ink-soft); font-family:'Inter',sans-serif; opacity:0;
-    animation:fadein .8s ease 2.9s forwards; }
+    animation:fadein .8s ease 2.6s forwards; }
   @keyframes fadein{ to{ opacity:1; } }
 
   /* ---------- Layout ---------- */
@@ -182,7 +182,6 @@
   #btnLike .ic-heart{ fill:none; stroke:currentColor; stroke-width:1.5; stroke-linejoin:round; }
   #btnLike[aria-pressed="true"]{ background:var(--rose); color:#fff; border-color:var(--rose); }
   #btnLike[aria-pressed="true"] .ic-heart{ fill:currentColor; }
-  #btnMusic[aria-pressed="true"]{ background:var(--gold); color:#fff; border-color:var(--gold); }
   #toolbar .count{ position:absolute; top:-4px; right:-4px; background:var(--gold); color:#fff; font-size:10px; border-radius:8px; padding:1px 5px; font-family:'Inter',sans-serif; }
 
   .petal{ position:fixed; top:-20px; z-index:5; pointer-events:none; opacity:.55; color:var(--gold); font-size:14px; }
@@ -296,10 +295,6 @@
 </div>
 
 <div id="toolbar" class="ui">
-  <div class="btn-wrap"><button id="btnMusic" aria-pressed="true" title="Mute music">
-    <svg class="ic-sound-on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5v5h3l4.5 3.5v-12L6 7.5H3z" fill="currentColor" stroke="none"/><path d="M13.2 7a4 4 0 0 1 0 6"/><path d="M15.3 4.6a7.2 7.2 0 0 1 0 10.8"/></svg>
-    <svg class="ic-sound-off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M3 7.5v5h3l4.5 3.5v-12L6 7.5H3z" fill="currentColor" stroke="none"/><path d="M13 7.5l4 4M17 7.5l-4 4"/></svg>
-  </button></div>
   <div class="btn-wrap"><button id="btnPetals" aria-pressed="true" title="Pause petals">
     <svg class="ic-pause" viewBox="0 0 20 20" fill="currentColor"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg>
     <svg class="ic-play" viewBox="0 0 20 20" fill="currentColor" hidden><path d="M6.5 4.3v11.4a.8.8 0 0 0 1.2.7l9-5.7a.8.8 0 0 0 0-1.4l-9-5.7a.8.8 0 0 0-1.2.7z"/></svg>
@@ -342,9 +337,8 @@
   }
 
   // background music — streamed via YouTube's own official embed (licensed there), never hosted by this page.
+  // Plays automatically on the guest's first tap/key anywhere on the page — no mute/pause control offered.
   var YT_VIDEO_ID = '2Vv-BfVoq4g'; // Ed Sheeran - Perfect (Official Music Video)
-  var musicBtn = document.getElementById('btnMusic');
-  var musicOn = true;
   var ytPlayer = null;
   var ytReady = false;
   var wantPlayOnReady = false;
@@ -352,8 +346,6 @@
   var ytTag = document.createElement('script');
   ytTag.src = 'https://www.youtube.com/iframe_api';
   document.head.appendChild(ytTag);
-
-  var hasEverPlayed = false;
 
   window.onYouTubeIframeAPIReady = function(){
     ytPlayer = new YT.Player('ytAudio', {
@@ -366,9 +358,6 @@
           ev.target.unMute();
           ev.target.seekTo(18, true);
           if(wantPlayOnReady) ev.target.playVideo();
-        },
-        onStateChange: function(ev){
-          if(ev.data === YT.PlayerState.PLAYING){ hasEverPlayed = true; }
         }
       }
     });
@@ -376,51 +365,16 @@
 
   function startMusic(){
     wantPlayOnReady = true;
-    if(ytReady && ytPlayer && musicOn){ ytPlayer.playVideo(); }
+    if(ytReady && ytPlayer){ ytPlayer.playVideo(); }
   }
-  musicBtn.addEventListener('click', function(){
-    if(!hasEverPlayed){
-      // This tap is the one unlocking audio on this device — always resolve to "on", never flip to muted.
-      musicOn = true;
-      startMusic();
-      if(!ytReady){
-        // Player hasn't loaded yet, so this play request only got queued — it may fire later outside
-        // this tap's trusted gesture and silently fail on strict mobile browsers. If that happens,
-        // drop the icon back to "off" so the guest notices and taps again; by then the player will
-        // definitely be loaded, so that next tap plays synchronously and reliably.
-        setTimeout(function(){
-          if(!hasEverPlayed){
-            musicOn = false;
-            musicBtn.setAttribute('aria-pressed', 'false');
-            musicBtn.querySelector('.ic-sound-on').hidden = true;
-            musicBtn.querySelector('.ic-sound-off').hidden = false;
-          }
-        }, 1800);
-      }
-    } else {
-      musicOn = !musicOn;
-      if(ytReady && ytPlayer){ if(musicOn){ ytPlayer.playVideo(); } else { ytPlayer.pauseVideo(); } }
-    }
-    musicBtn.setAttribute('aria-pressed', musicOn);
-    musicBtn.querySelector('.ic-sound-on').hidden = !musicOn;
-    musicBtn.querySelector('.ic-sound-off').hidden = musicOn;
-  });
 
   var loader = document.getElementById('loader');
   function dismiss(){ loader.classList.add('hide'); document.body.style.overflow=''; startMusic(); }
   document.body.style.overflow='hidden';
-  setTimeout(dismiss, 3200);
   loader.addEventListener('click', dismiss);
-  // Autoplay with sound needs a user gesture; catch the first tap/key anywhere (outside the music button,
-  // which already handles its own tap above) as a fallback trigger so music still starts.
-  document.addEventListener('pointerdown', function(e){
-    if(e.target.closest && e.target.closest('#btnMusic')) return;
-    startMusic();
-  }, { once:true });
-  document.addEventListener('keydown', function(e){
-    if(e.target.closest && e.target.closest('#btnMusic')) return;
-    startMusic();
-  }, { once:true });
+  // Autoplay with sound needs a user gesture; catch the first tap/key anywhere as a fallback trigger.
+  document.addEventListener('pointerdown', startMusic, { once:true });
+  document.addEventListener('keydown', startMusic, { once:true });
 
   // scroll reveal
   var items = document.querySelectorAll('.reveal');
