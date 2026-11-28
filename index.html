@@ -101,17 +101,17 @@
 
   /* Hero — merged into the photo */
   #hero{ text-align:center; }
-  .photo-wrap{ position:relative; margin:0 -28px; overflow:hidden; height:74vh; min-height:540px; display:flex; flex-direction:column; justify-content:space-between; }
+  .photo-wrap{ position:relative; margin:0 -28px; overflow:hidden; height:74vh; height:74dvh; min-height:480px; max-height:720px; display:flex; flex-direction:column; justify-content:space-between; }
   .photo-wrap img{ position:absolute; top:-8%; left:0; width:100%; height:120%; object-fit:cover; will-change:transform; z-index:0; filter:saturate(1.08) sepia(.08) brightness(1.02) contrast(1.02); }
   .hero-scrim{ position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(56,24,16,.6) 0%, rgba(56,24,16,.06) 34%, rgba(56,24,16,.1) 60%, rgba(56,24,16,.62) 100%); }
-  .hero-content{ position:relative; z-index:2; padding:50px 26px 0; }
-  .quote{ text-align:center; font-size:15px; letter-spacing:.12em; color:rgba(255,255,255,.88); font-family:'Inter',sans-serif; text-shadow:0 1px 10px rgba(0,0,0,.4); }
-  .headline-cn{ font-size:48px; line-height:1.18; margin:16px 0 14px; font-weight:600; color:#fff; text-shadow:0 2px 20px rgba(0,0,0,.4); }
+  .hero-content{ position:relative; z-index:2; padding:clamp(30px,8vh,50px) 26px 0; }
+  .quote{ text-align:center; font-size:clamp(12px,3.2vw,15px); letter-spacing:.12em; color:rgba(255,255,255,.88); font-family:'Inter',sans-serif; text-shadow:0 1px 10px rgba(0,0,0,.4); }
+  .headline-cn{ font-size:clamp(32px,10vw,48px); line-height:1.18; margin:16px 0 14px; font-weight:600; color:#fff; text-shadow:0 2px 20px rgba(0,0,0,.4); }
   .headline-cn em{ font-style:normal; font-family:'Parisienne',cursive; font-weight:400; font-size:1.22em; color:#F4E2BE; }
-  .dates{ font-size:19px; letter-spacing:.16em; color:#fff; text-shadow:0 1px 10px rgba(0,0,0,.4); }
-  .photo-footer{ position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-end; padding:0 26px 76px; }
-  .photo-footer .script{ font-size:36px; color:#fff; text-shadow:0 2px 18px rgba(0,0,0,.35); }
-  .monogram{ font-family:'Parisienne',cursive; font-size:46px; color:rgba(255,255,255,.88); text-shadow:0 2px 14px rgba(0,0,0,.4); }
+  .dates{ font-size:clamp(15px,4.2vw,19px); letter-spacing:.16em; color:#fff; text-shadow:0 1px 10px rgba(0,0,0,.4); }
+  .photo-footer{ position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-end; padding:0 26px clamp(40px,10vh,76px); }
+  .photo-footer .script{ font-size:clamp(26px,8vw,36px); color:#fff; text-shadow:0 2px 18px rgba(0,0,0,.35); }
+  .monogram{ font-family:'Parisienne',cursive; font-size:clamp(32px,10vw,46px); color:rgba(255,255,255,.88); text-shadow:0 2px 14px rgba(0,0,0,.4); }
 
   /* Calendar card */
   .cal-card{ background:var(--panel); border:1px solid var(--hair); border-radius:4px; margin:-38px 0 0; padding:26px 22px 22px; position:relative; z-index:2; box-shadow:0 18px 40px rgba(0,0,0,.08); }
@@ -127,10 +127,10 @@
 
   /* Names */
   #names{ text-align:center; padding-top:56px; padding-bottom:10px; }
-  #names .script{ font-size:22px; color:var(--rose); margin-bottom:14px; }
-  #names h2.name{ font-size:38px; font-weight:600; margin:5px 0; line-height:1.25; }
-  #names .amp-standalone{ font-family:'Parisienne',cursive; color:var(--gold); font-size:30px; margin:5px 0; }
-  .venue{ margin-top:18px; font-size:21px; color:var(--ink-soft); }
+  #names .script{ font-size:clamp(18px,5vw,22px); color:var(--rose); margin-bottom:14px; }
+  #names h2.name{ font-size:clamp(28px,8.5vw,38px); font-weight:600; margin:5px 0; line-height:1.25; }
+  #names .amp-standalone{ font-family:'Parisienne',cursive; color:var(--gold); font-size:clamp(24px,6.5vw,30px); margin:5px 0; }
+  .venue{ margin-top:18px; font-size:clamp(17px,4.8vw,21px); color:var(--ink-soft); }
   .venue b{ color:var(--ink); font-weight:500; }
 
   /* Secondary photo */
@@ -138,19 +138,19 @@
   .tone-wrap{ position:relative; overflow:hidden; }
   .tone-wrap::after{ content:''; position:absolute; inset:0; background:linear-gradient(160deg, rgba(224,168,53,.16) 0%, rgba(227,92,69,.12) 100%); mix-blend-mode:soft-light; pointer-events:none; }
   .section-photo img{ width:100%; display:block; filter:saturate(1.08) sepia(.08) brightness(1.02) contrast(1.02); }
-  .section-photo figcaption{ text-align:center; padding:16px 28px 0; font-size:20px; color:var(--gold); font-style:italic; }
+  .section-photo figcaption{ text-align:center; padding:16px 28px 0; font-size:clamp(16px,4.5vw,20px); color:var(--gold); font-style:italic; }
 
   /* Closing */
   #closing{ margin-top:56px; position:relative; }
   #closing .tone-wrap{ border-radius:4px; }
   #closing img{ width:100%; border-radius:4px; display:block; filter:saturate(1.08) sepia(.08) brightness(1.02) contrast(1.02); }
-  #closing .tag{ position:absolute; left:46px; bottom:22px; color:#fff; font-size:20px; line-height:1.5; text-shadow:0 2px 10px rgba(0,0,0,.45); }
-  #closing .tag b{ display:block; font-family:'Parisienne',cursive; font-size:31px; font-weight:400; }
+  #closing .tag{ position:absolute; left:clamp(22px,8vw,46px); right:clamp(22px,8vw,46px); bottom:clamp(14px,4vh,22px); color:#fff; font-size:clamp(16px,4.5vw,20px); line-height:1.5; text-shadow:0 2px 10px rgba(0,0,0,.45); }
+  #closing .tag b{ display:block; font-family:'Parisienne',cursive; font-size:clamp(24px,7vw,31px); font-weight:400; }
 
   /* Blessings */
   #blessings{ margin-top:56px; }
-  #blessings h3{ text-align:center; font-size:28px; font-weight:600; margin:0 0 4px; }
-  #rsvp h3{ text-align:center; font-size:24px; font-weight:600; margin:0 0 4px; }
+  #blessings h3{ text-align:center; font-size:clamp(22px,6.5vw,28px); font-weight:600; margin:0 0 4px; }
+  #rsvp h3{ text-align:center; font-size:clamp(20px,5.5vw,24px); font-weight:600; margin:0 0 4px; }
   #blessings .sub, #rsvp .sub{ text-align:center; font-size:14px; color:var(--ink-soft); font-family:'Inter',sans-serif; margin-bottom:22px; }
   .msg-list{ display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
   .msg{ background:var(--panel); border:1px solid var(--hair); border-radius:10px; padding:12px 14px; font-family:'Inter',sans-serif; font-size:16px; color:var(--ink); }
@@ -187,6 +187,19 @@
   @keyframes fall{ to{ transform:translateY(110vh) rotate(260deg); opacity:0; } }
 
   footer{ text-align:center; padding:30px 20px 50px; font-family:'Inter',sans-serif; font-size:13px; color:var(--ink-soft); letter-spacing:.08em; }
+
+  /* Narrow phones (e.g. iPhone SE, small Android widths) */
+  @media (max-width:359px){
+    section{ padding:0 18px; }
+    .photo-wrap{ margin-left:-18px; margin-right:-18px; }
+    .section-photo{ margin-left:-18px; margin-right:-18px; }
+    .hero-content{ padding-left:18px; padding-right:18px; }
+    .photo-footer{ padding-left:18px; padding-right:18px; }
+    .cal-card{ padding:20px 16px 16px; }
+    .cal-grid{ gap:3px; }
+    .cal-grid .day{ font-size:13px; padding:5px 0; }
+    .cal-grid .dow{ font-size:10px; }
+  }
 </style>
 </head>
 <body>
@@ -341,12 +354,12 @@
   window.onYouTubeIframeAPIReady = function(){
     ytPlayer = new YT.Player('ytAudio', {
       videoId: YT_VIDEO_ID,
-      playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: YT_VIDEO_ID, playsinline: 1, modestbranding: 1, disablekb: 1 },
+      playerVars: { autoplay: 0, controls: 0, start: 18, loop: 1, playlist: YT_VIDEO_ID, playsinline: 1, modestbranding: 1, disablekb: 1 },
       events: {
         onReady: function(ev){
           ytReady = true;
           ev.target.setVolume(55);
-          ev.target.seekTo(5, true);
+          ev.target.seekTo(18, true);
           if(wantPlayOnReady) ev.target.playVideo();
         }
       }
