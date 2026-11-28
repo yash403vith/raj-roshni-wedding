@@ -351,6 +351,8 @@
   ytTag.src = 'https://www.youtube.com/iframe_api';
   document.head.appendChild(ytTag);
 
+  var hasEverPlayed = false;
+
   window.onYouTubeIframeAPIReady = function(){
     ytPlayer = new YT.Player('ytAudio', {
       videoId: YT_VIDEO_ID,
@@ -359,8 +361,12 @@
         onReady: function(ev){
           ytReady = true;
           ev.target.setVolume(55);
+          ev.target.unMute();
           ev.target.seekTo(18, true);
           if(wantPlayOnReady) ev.target.playVideo();
+        },
+        onStateChange: function(ev){
+          if(ev.data === YT.PlayerState.PLAYING){ hasEverPlayed = true; }
         }
       }
     });
@@ -371,11 +377,31 @@
     if(ytReady && ytPlayer && musicOn){ ytPlayer.playVideo(); }
   }
   musicBtn.addEventListener('click', function(){
-    musicOn = !musicOn;
+    if(!hasEverPlayed){
+      // This tap is the one unlocking audio on this device — always resolve to "on", never flip to muted.
+      musicOn = true;
+      startMusic();
+      if(!ytReady){
+        // Player hasn't loaded yet, so this play request only got queued — it may fire later outside
+        // this tap's trusted gesture and silently fail on strict mobile browsers. If that happens,
+        // drop the icon back to "off" so the guest notices and taps again; by then the player will
+        // definitely be loaded, so that next tap plays synchronously and reliably.
+        setTimeout(function(){
+          if(!hasEverPlayed){
+            musicOn = false;
+            musicBtn.setAttribute('aria-pressed', 'false');
+            musicBtn.querySelector('.ic-sound-on').hidden = true;
+            musicBtn.querySelector('.ic-sound-off').hidden = false;
+          }
+        }, 1800);
+      }
+    } else {
+      musicOn = !musicOn;
+      if(ytReady && ytPlayer){ if(musicOn){ ytPlayer.playVideo(); } else { ytPlayer.pauseVideo(); } }
+    }
     musicBtn.setAttribute('aria-pressed', musicOn);
     musicBtn.querySelector('.ic-sound-on').hidden = !musicOn;
     musicBtn.querySelector('.ic-sound-off').hidden = musicOn;
-    if(ytReady && ytPlayer){ if(musicOn){ ytPlayer.playVideo(); } else { ytPlayer.pauseVideo(); } }
   });
 
   var loader = document.getElementById('loader');
@@ -383,9 +409,16 @@
   document.body.style.overflow='hidden';
   setTimeout(dismiss, 3200);
   loader.addEventListener('click', dismiss);
-  // Autoplay with sound needs a user gesture; catch the first tap/key anywhere as a fallback trigger.
-  document.addEventListener('pointerdown', startMusic, { once:true });
-  document.addEventListener('keydown', startMusic, { once:true });
+  // Autoplay with sound needs a user gesture; catch the first tap/key anywhere (outside the music button,
+  // which already handles its own tap above) as a fallback trigger so music still starts.
+  document.addEventListener('pointerdown', function(e){
+    if(e.target.closest && e.target.closest('#btnMusic')) return;
+    startMusic();
+  }, { once:true });
+  document.addEventListener('keydown', function(e){
+    if(e.target.closest && e.target.closest('#btnMusic')) return;
+    startMusic();
+  }, { once:true });
 
   // scroll reveal
   var items = document.querySelectorAll('.reveal');
