@@ -341,7 +341,7 @@
   window.onYouTubeIframeAPIReady = function(){
     ytPlayer = new YT.Player('ytAudio', {
       videoId: YT_VIDEO_ID,
-      playerVars: { autoplay: 0, controls: 0, start: 5, loop: 1, playlist: YT_VIDEO_ID, playsinline: 1, modestbranding: 1, disablekb: 1 },
+      playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: YT_VIDEO_ID, playsinline: 1, modestbranding: 1, disablekb: 1 },
       events: {
         onReady: function(ev){
           ytReady = true;
