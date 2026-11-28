@@ -173,8 +173,9 @@
 
   /* Bottom toolbar */
   #toolbar{ position:fixed; right:14px; bottom:calc(18px + env(safe-area-inset-bottom,0px)); z-index:30; display:flex; flex-direction:column; gap:10px; }
-  #toolbar button{ width:46px; height:46px; border-radius:50%; border:1px solid var(--hair); background:var(--panel); color:var(--ink-soft); display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.12); padding:0; }
+  #toolbar button, #toolbar a.tb-btn{ width:46px; height:46px; border-radius:50%; border:1px solid var(--hair); background:var(--panel); color:var(--ink-soft); display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.12); padding:0; text-decoration:none; }
   #toolbar svg{ width:19px; height:19px; display:block; }
+  #toolbar svg[hidden]{ display:none; }
   #toolbar .btn-wrap{ position:relative; }
   #btnLike .ic-heart{ fill:none; stroke:currentColor; stroke-width:1.5; stroke-linejoin:round; }
   #btnLike[aria-pressed="true"]{ background:var(--rose); color:#fff; border-color:var(--rose); }
@@ -288,9 +289,9 @@
     <svg class="ic-pause" viewBox="0 0 20 20" fill="currentColor"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg>
     <svg class="ic-play" viewBox="0 0 20 20" fill="currentColor" hidden><path d="M6.5 4.3v11.4a.8.8 0 0 0 1.2.7l9-5.7a.8.8 0 0 0 0-1.4l-9-5.7a.8.8 0 0 0-1.2.7z"/></svg>
   </button></div>
-  <div class="btn-wrap"><button id="btnMap" title="Directions">
+  <div class="btn-wrap"><a id="btnMap" class="tb-btn" href="https://www.google.com/maps/search/?api=1&query=JW+Marriott+Mumbai+Sahar" target="_blank" rel="noopener noreferrer" title="Directions">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 18.2S3.6 12.4 3.6 7.8a6.4 6.4 0 1 1 12.8 0c0 4.6-6.4 10.4-6.4 10.4z"/><circle cx="10" cy="7.8" r="2.3"/></svg>
-  </button></div>
+  </a></div>
   <div class="btn-wrap"><button id="btnShare" title="Share">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 13.5l7-7M9 6.3h4.7V11"/></svg>
   </button></div>
@@ -340,11 +341,12 @@
   window.onYouTubeIframeAPIReady = function(){
     ytPlayer = new YT.Player('ytAudio', {
       videoId: YT_VIDEO_ID,
-      playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: YT_VIDEO_ID, playsinline: 1, modestbranding: 1, disablekb: 1 },
+      playerVars: { autoplay: 0, controls: 0, start: 5, loop: 1, playlist: YT_VIDEO_ID, playsinline: 1, modestbranding: 1, disablekb: 1 },
       events: {
         onReady: function(ev){
           ytReady = true;
           ev.target.setVolume(55);
+          ev.target.seekTo(5, true);
           if(wantPlayOnReady) ev.target.playVideo();
         }
       }
@@ -409,13 +411,12 @@
   petalTimer = setInterval(spawnPetal, 900);
   document.getElementById('btnPetals').addEventListener('click', function(){
     petalsOn = !petalsOn;
+    if(!petalsOn){
+      document.querySelectorAll('.petal').forEach(function(p){ p.remove(); });
+    }
     this.setAttribute('aria-pressed', petalsOn);
     this.querySelector('.ic-pause').hidden = !petalsOn;
     this.querySelector('.ic-play').hidden = petalsOn;
-  });
-
-  document.getElementById('btnMap').addEventListener('click', function(){
-    window.open('https://www.google.com/maps/search/?api=1&query=JW+Marriott+Mumbai+Sahar','_blank');
   });
 
   document.getElementById('btnShare').addEventListener('click', function(){
